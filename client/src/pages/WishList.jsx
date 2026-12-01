@@ -15,44 +15,63 @@ const WishList = () => {
   return (
     <>
       <Navbar />
-      <div className="wish-list-container">
-        <div className="wish-list-header">
-          {wishList.length > 0 && (
-            <div className="wishlist-count">
-              <FaHeart style={{ color: "red", marginRight: "6px" }} />
-              {wishList.length} {wishList.length === 1 ? "Favorite" : "Favorites"}
-            </div>
-          )}
-        </div>
 
-        {wishList.length === 0 ? (
+      <main className="wish-list-container">
+        {wishList.length > 0 ? (
+          <>
+            <div className="wish-list-header">
+              <div className="wishlist-count">
+                <FaHeart />
+                <span>
+                  {wishList.length}{" "}
+                  {wishList.length === 1 ? "Favorite" : "Favorites"}
+                </span>
+              </div>
+            </div>
+
+            <div className="list">
+              {wishList.map((listing, index) => (
+                <div
+                  key={listing._id}
+                  className="listing-card-wrapper"
+                  style={{ "--i": index }}
+                >
+                  <ListingCard listing={listing} />
+
+                  <button
+                    type="button"
+                    className="remove-btn"
+                    onClick={() => toggle(listing._id)}
+                    aria-label="Remove from wishlist"
+                  >
+                    <DeleteOutlineIcon />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
           <div className="empty-wish-list">
             <div className="empty-icon">
               <FavoriteBorderIcon />
             </div>
+
             <h2>Your wishlist is empty</h2>
-            <p>Start exploring premium properties and save your favorites here.</p>
-            <Button variant="contained" className="wish-btn" onClick={() => navigate("/")}>
+
+            <p>
+              Start exploring premium properties and save your favorites here.
+            </p>
+
+            <Button
+              variant="contained"
+              className="wish-btn"
+              onClick={() => navigate("/")}
+            >
               Explore Properties
             </Button>
           </div>
-        ) : (
-          <div className="list">
-            {wishList.map((listing, index) => (
-              <div key={listing._id} className="listing-card-wrapper" style={{ "--i": index }}>
-                <ListingCard listing={listing} />
-                <button
-                  className="remove-btn"
-                  onClick={() => toggle(listing._id)}
-                  aria-label="Remove from wishlist"
-                >
-                  <DeleteOutlineIcon />
-                </button>
-              </div>
-            ))}
-          </div>
         )}
-      </div>
+      </main>
     </>
   );
 };

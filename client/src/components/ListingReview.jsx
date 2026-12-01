@@ -5,7 +5,6 @@ import { FaStar } from "react-icons/fa";
 import { facilities } from "../data";
 import Loader from "./Loader";
 import Navbar from "./Navbar";
-import Footer from "./Footer";
 import "../styles/ListingReview.scss";
 import { useToast } from "../context/ToastContext";
 import useWishList from "../hooks/useWishList";
@@ -136,7 +135,6 @@ const ListingReview = () => {
         <p style={{ textAlign: "center", padding: "80px 20px" }}>
           Property not found.
         </p>
-        <Footer />
       </>
     );
   }
@@ -275,7 +273,6 @@ const ListingReview = () => {
           ))}
         </div>
       </div>
-      <Footer />
     </>
   );
 };

@@ -1,39 +1,60 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { ArrowBackIosNew, ArrowForwardIos } from "@mui/icons-material";
+import {
+  ArrowBackIosNew,
+  ArrowForwardIos,
+  ArrowForward,
+  LuggageOutlined,
+  CheckCircleOutline,
+  LocationOnOutlined,
+  NightsStayOutlined,
+} from "@mui/icons-material";
 import Button from "@mui/material/Button";
-import LuggageOutlinedIcon from "@mui/icons-material/LuggageOutlined";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import NightsStayOutlinedIcon from "@mui/icons-material/NightsStayOutlined";
 import Loader from "../components/Loader";
 import Navbar from "../components/Navbar";
 import "../styles/TripList.scss";
 import { authFetch } from "../utils/api";
-import { nightsBetween, paymentLabel, stayStatus, formatDate, STAY_LABELS } from "../utils/helpers";
-import { getImageUrl, handleImageError, getListingFallback } from "../utils/imageHelper";
+import {
+  nightsBetween,
+  paymentLabel,
+  stayStatus,
+  formatDate,
+  STAY_LABELS,
+} from "../utils/helpers";
+import {
+  getImageUrl,
+  handleImageError,
+  getListingFallback,
+} from "../utils/imageHelper";
 
 const TripList = () => {
   const [loading, setLoading] = useState(true);
   const [trips, setTrips] = useState([]);
   const [slideIndexes, setSlideIndexes] = useState({});
+
   const navigate = useNavigate();
   const userId = useSelector((state) => state.user?._id);
   const token = useSelector((state) => state.token);
 
   useEffect(() => {
+    if (!userId || !token) {
+      setTrips([]);
+      setLoading(false);
+      return;
+    }
+
     let ignore = false;
 
     authFetch(`/users/${userId}/trips`, token)
       .then((response) => (response.ok ? response.json() : []))
-      .catch((err) => {
-        console.log("Fetching trip details failed", err.message);
+      .catch((error) => {
+        console.error("Fetching trip details failed:", error.message);
         return [];
       })
       .then((data) => {
         if (ignore) return;
+
         setTrips(data.filter((trip) => trip.listingId?._id));
         setLoading(false);
       });
@@ -43,29 +64,46 @@ const TripList = () => {
     };
   }, [userId, token]);
 
-  const moveSlide = (bookingId, step, total) =>
+  const moveSlide = (bookingId, step, total) => {
     setSlideIndexes((prev) => ({
       ...prev,
       [bookingId]: ((prev[bookingId] || 0) + step + total) % total,
     }));
+  };
 
   if (loading) return <Loader />;
 
   return (
     <>
       <Navbar />
-      <div className="trip-list-container">
+
+      <main className="trip-list-container">
         {trips.length > 0 ? (
           <div className="list">
             {trips.map((trip) => {
-              const { _id: bookingId, listingId, startDate, endDate, totalPrice } = trip;
+              const {
+                _id: bookingId,
+                listingId,
+                startDate,
+                endDate,
+                totalPrice,
+              } = trip;
+
               const currentIndex = slideIndexes[bookingId] || 0;
               const nights = nightsBetween(startDate, endDate);
               const status = stayStatus(startDate, endDate);
               const photos = listingId.listingPhotoPaths || [];
-              const location = [listingId.city, listingId.province, listingId.country].filter(Boolean).join(", ");
+
+              const location = [
+                listingId.city,
+                listingId.province,
+                listingId.country,
+              ]
+                .filter(Boolean)
+                .join(", ");
+
               return (
-                <div key={bookingId} className="trip-card-wrapper">
+                <article key={bookingId} className="trip-card-wrapper">
                   <div
                     className="trip-card"
                     onClick={() => navigate(`/feedback/${listingId._id}`)}
@@ -74,14 +112,24 @@ const TripList = () => {
                       <div className="slider-container">
                         <div
                           className="slider"
-                          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+                          style={{
+                            transform: `translateX(-${currentIndex * 100}%)`,
+                          }}
                         >
                           {photos.map((photo, index) => (
                             <div key={index} className="slide">
                               <img
-                                src={getImageUrl(photo, getListingFallback(index))}
-                                alt={`${index + 1}`}
-                                onError={(e) => handleImageError(e, getListingFallback(index))}
+                                src={getImageUrl(
+                                  photo,
+                                  getListingFallback(index)
+                                )}
+                                alt={`${listingId.title} - ${index + 1}`}
+                                onError={(e) =>
+                                  handleImageError(
+                                    e,
+                                    getListingFallback(index)
+                                  )
+                                }
                               />
                             </div>
                           ))}
@@ -89,30 +137,36 @@ const TripList = () => {
 
                         {photos.length > 1 && (
                           <>
-                            <div
+                            <button
+                              type="button"
                               className="prev-button"
+                              aria-label="Previous photo"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 moveSlide(bookingId, -1, photos.length);
                               }}
                             >
-                              <ArrowBackIosNew sx={{ fontSize: "15px" }} />
-                            </div>
-                            <div
+                              <ArrowBackIosNew fontSize="small" />
+                            </button>
+
+                            <button
+                              type="button"
                               className="next-button"
+                              aria-label="Next photo"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 moveSlide(bookingId, 1, photos.length);
                               }}
                             >
-                              <ArrowForwardIos sx={{ fontSize: "15px" }} />
-                            </div>
+                              <ArrowForwardIos fontSize="small" />
+                            </button>
 
                             <div className="photo-dots">
-                              {photos.map((_, i) => (
+                              {photos.map((_, index) => (
                                 <span
-                                  key={i}
-                                  className={`dot ${i === currentIndex ? "active" : ""}`}
+                                  key={index}
+                                  className={`dot ${index === currentIndex ? "active" : ""
+                                    }`}
                                 />
                               ))}
                             </div>
@@ -123,7 +177,7 @@ const TripList = () => {
 
                     <div className="info">
                       <span className="status-badge">
-                        <CheckCircleOutlineIcon fontSize="small" />
+                        <CheckCircleOutline fontSize="small" />
                         {STAY_LABELS[status]}
                       </span>
 
@@ -131,8 +185,8 @@ const TripList = () => {
 
                       {location && (
                         <p className="location">
-                          <LocationOnOutlinedIcon fontSize="small" />
-                          {location}
+                          <LocationOnOutlined fontSize="small" />
+                          <span>{location}</span>
                         </p>
                       )}
 
@@ -141,7 +195,9 @@ const TripList = () => {
                           <span className="label">Check-in</span>
                           <strong>{formatDate(startDate)}</strong>
                         </div>
-                        <ArrowForwardIcon className="arrow-icon" fontSize="small" />
+
+                        <ArrowForward className="arrow-icon" />
+
                         <div>
                           <span className="label">Check-out</span>
                           <strong>{formatDate(endDate)}</strong>
@@ -149,16 +205,22 @@ const TripList = () => {
                       </div>
 
                       <p className="duration">
-                        <NightsStayOutlinedIcon fontSize="small" />
+                        <NightsStayOutlined fontSize="small" />
                         {nights} {nights === 1 ? "night" : "nights"}
                       </p>
 
                       <div className="price">
-                        <span>₹{Number(totalPrice).toLocaleString("en-IN")}</span>
+                        <span>
+                          ₹{Number(totalPrice).toLocaleString("en-IN")}
+                        </span>
                         <span className="hint">incl. taxes &amp; fees</span>
                       </div>
 
-                      {paymentLabel(trip) && <p className="payment-note">{paymentLabel(trip)}</p>}
+                      {paymentLabel(trip) && (
+                        <p className="payment-note">
+                          {paymentLabel(trip)}
+                        </p>
+                      )}
 
                       <div className="trip-actions">
                         {status === "completed" ? (
@@ -185,19 +247,22 @@ const TripList = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         ) : (
           <div className="empty-trip-list">
             <div className="empty-icon">
-              <LuggageOutlinedIcon />
+              <LuggageOutlined />
             </div>
+
             <h2>Your next adventure starts here..</h2>
+
             <p>
               Time to dust off your bags and start planning your next adventure.
             </p>
+
             <Button
               variant="contained"
               className="trip-btn"
@@ -207,7 +272,7 @@ const TripList = () => {
             </Button>
           </div>
         )}
-      </div>
+      </main>
     </>
   );
 };

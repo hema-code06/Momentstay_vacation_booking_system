@@ -1,97 +1,108 @@
-@import "./Responsive.scss";
-
 .wish-list-container {
-  max-height: auto;
-  overflow: hidden;
-
-  @include lg {
-    padding: 32px 40px 60px;
-  }
-
-  @include md {
-    padding: 28px 24px 48px;
-  }
-
-  @include sm {
-    padding: 24px 16px 40px;
-  }
-
-  @include xs {
-    padding: 20px 12px 32px;
-  }
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px clamp(12px, 3vw, 40px) 60px;
+  min-width: 0;
 
   .wish-list-header {
     display: flex;
     justify-content: flex-end;
-    margin-right: 3%;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-
-    @include sm {
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease both;
 
     .wishlist-count {
-      flex-shrink: 0;
       display: flex;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
       background: #fff;
       border: 1px solid #e2e8f0;
-      padding: 10px 18px;
       border-radius: 10px;
+      color: #004369;
       font-size: 14px;
       font-weight: 600;
-      color: #004369;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       white-space: nowrap;
 
-      @include sm {
-        width: 100%;
-        text-align: center;
-        margin-left: 0;
-        justify-content: center;
+      svg {
+        color: #ef4444;
+        font-size: 16px;
       }
     }
   }
 
-  .message {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 10px;
-    margin-bottom: 24px;
-    font-size: 13px;
-    font-weight: 600;
-    animation: fadeUp 0.3s ease forwards;
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+  }
 
-    &.success {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
+  .listing-card-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    animation: fadeUp 0.5s ease both;
+    animation-delay: calc(var(--i, 0) * 0.06s);
+
+    >* {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
-    &.error {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
+    .slider-container {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 20;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+      transition: background 0.2s ease, transform 0.2s ease;
+
+      svg {
+        font-size: 21px;
+        color: #0f172a;
+      }
+
+      &:hover {
+        background: #ef4444;
+        transform: scale(1.08);
+
+        svg {
+          color: #fff;
+        }
+      }
     }
   }
 
   .empty-wish-list {
+    min-height: 70vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 70vh;
+    padding: 40px 16px;
     text-align: center;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-
-    @include sm {
-      padding: 40px 16px;
-      border-radius: 16px;
-    }
+    animation: fadeUp 0.6s ease both;
 
     .empty-icon {
       width: 80px;
@@ -99,8 +110,8 @@
       border-radius: 50%;
       background: #f1f5f9;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       margin-bottom: 20px;
 
       svg {
@@ -110,22 +121,18 @@
     }
 
     h2 {
+      color: #0f172a;
       font-size: clamp(20px, 3vw, 28px);
       font-weight: 700;
-      color: #0f172a;
       margin-bottom: 12px;
     }
 
     p {
-      font-size: 15px;
-      color: #6b7280;
       max-width: 420px;
+      color: #6b7280;
+      font-size: 15px;
       line-height: 1.7;
       margin-bottom: 28px;
-
-      @include xs {
-        font-size: 13px;
-      }
     }
 
     .wish-btn {
@@ -133,113 +140,80 @@
       color: #fff !important;
       padding: 12px 28px !important;
       border-radius: 10px !important;
-      font-size: 14px !important;
       font-weight: 600 !important;
-      letter-spacing: 0.04em !important;
-      text-transform: uppercase !important;
       box-shadow: 0 4px 12px rgba(0, 67, 105, 0.25) !important;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
 
       &:hover {
         background: #002a43 !important;
-        transform: translateY(-2px) !important;
-        box-shadow: 0 8px 20px rgba(0, 67, 105, 0.35) !important;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .wish-list-container {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .wish-list-container {
+    padding: 20px 12px 36px;
+
+    .wish-list-header {
+      justify-content: center;
+      margin-bottom: 20px;
+
+      .wishlist-count {
+        width: 100%;
+      }
+    }
+
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .listing-card-wrapper {
+      width: 100%;
+      max-width: 100%;
+
+      .remove-btn {
+        top: 10px;
+        left: 10px;
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    .empty-wish-list {
+      min-height: 65vh;
+      padding: 32px 12px;
+
+      p {
+        font-size: 14px;
       }
 
-      &:active {
-        transform: translateY(0) !important;
-      }
-
-      @include sm {
+      .wish-btn {
         width: 100%;
         max-width: 300px;
       }
     }
   }
+}
 
-  .list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-
-    @include lg {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    @include md {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    @include sm {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @include xs {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .listing-card-wrapper {
-      position: relative;
-      opacity: 0;
-      animation: fadeUp 0.5s ease forwards;
-      animation-delay: calc(var(--i, 0) * 0.06s + 0.2s);
-      transition: transform 0.3s ease;
-
-      &:hover {
-        transform: translateY(-4px);
-      }
-
-      .slider-container {
-        width: 100%;
-      }
-
-      .remove-btn {
-        position: absolute;
-        top: 30px;
-        left: 20px;
-        width: 38px;
-        height: 38px;
-        border: none;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        z-index: 10;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-        transition: background 0.2s ease, transform 0.2s ease;
-
-        svg {
-          font-size: 20px;
-          color: #0f172a;
-          transition: color 0.2s ease;
-        }
-
-        &:hover {
-          background: #ef4444;
-          transform: scale(1.1);
-
-          svg {
-            color: #fff;
-          }
-        }
-      }
-    }
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
