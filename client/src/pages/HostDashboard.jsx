@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import HostOverview from "../components/host/HostOverview";
 import HostProperties from "../components/host/HostProperties";
@@ -155,8 +154,6 @@ const HostDashboard = () => {
                     </>
                 )}
             </div>
-
-            <Footer />
         </>
     );
 };

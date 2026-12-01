@@ -16,21 +16,14 @@
   }
 
   @include md {
-    height: 80vh;
+    height: auto;
+    min-height: 600px;
+    max-height: none;
   }
 
   @include sm {
-    height: 55vh;
-    min-height: 320px;
-    max-height: none;
+    min-height: 580px;
     justify-content: center;
-    align-items: center;
-  }
-
-  @include xs {
-    height: 50vh;
-    min-height: 280px;
-    max-height: none;
   }
 
   .hero__bg {
@@ -40,21 +33,23 @@
     .hero__img {
       width: 100%;
       height: 100%;
-      object-fit: fill !important;
+      object-fit: cover;
       animation: heroZoom 18s ease-in-out infinite alternate;
 
       @include sm {
         object-position: center;
       }
 
-      @include xs {
-        object-fit: cover !important;
-      }
+      
     }
 
     .hero__overlay {
       position: absolute;
       inset: 0;
+
+      @include md {
+        background: linear-gradient(to top, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 38%, rgba(255, 255, 255, 0) 62%);
+      }
     }
   }
 
@@ -72,18 +67,18 @@
     }
 
     @include md {
-      padding: 0 40px 50px;
+      padding: 130px 40px 50px;
       max-width: 100%;
     }
 
     @include sm {
       width: 100%;
-      padding: 0 20px 40px;
+      padding: 150px 20px 36px;
       text-align: center;
     }
 
     @include xs {
-      padding: 0 14px 28px;
+      padding: 150px 14px 28px;
     }
 
     .hero__headline {
@@ -126,13 +121,9 @@
       }
 
       @include sm {
-        font-size: 34px;
+        font-size: 32px;
         line-height: 1.15;
         margin-bottom: 14px;
-
-        br {
-          display: none;
-        }
       }
 
       @include xs {
@@ -149,7 +140,7 @@
       max-width: 520px;
       opacity: 0;
       transform: translateY(30px);
-      animation: fadeUp 1s ease forwards;
+      animation: heroFadeUp 1s ease forwards;
       animation-delay: 0.5s;
 
       @include md {
@@ -157,7 +148,7 @@
       }
 
       @include sm {
-        margin-bottom: 0 auto 26px;
+        margin: 0 auto 26px;
       }
 
       @include xs {
@@ -174,7 +165,7 @@
       justify-content: flex-end;
       opacity: 0;
       transform: translateY(40px);
-      animation: fadeUp 1s ease forwards;
+      animation: heroFadeUp 1s ease forwards;
       animation-delay: 0.9s;
 
       @include md {
@@ -261,7 +252,7 @@
     }
   }
 
-  @keyframes fadeUp {
+  @keyframes heroFadeUp {
     to {
       opacity: 1;
       transform: translateY(0);

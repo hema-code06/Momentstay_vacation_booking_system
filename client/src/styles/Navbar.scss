@@ -19,6 +19,7 @@
   @include sm {
     padding: 12px 16px;
     gap: 10px;
+    flex-wrap: wrap;
   }
 
   &--home {
@@ -96,7 +97,7 @@
     order: 3;
     flex-basis: 100%;
     margin: 0;
-    justify-content: flex-start;
+    justify-content: center;
   }
 }
 
@@ -124,6 +125,11 @@
   svg {
     color: #004369;
     font-size: 18px;
+  }
+
+  @include sm {
+    width: 100%;
+    justify-content: center;
   }
 }
 

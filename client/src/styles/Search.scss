@@ -7,9 +7,14 @@
   flex-wrap: wrap;
   gap: 25px;
   min-height: 100vh;
+  align-content: flex-start;
 
   @include xl {
     padding: 0 20px 120px;
+  }
+
+  @include sm {
+    padding: 0 12px 80px;
   }
 
   .no-results {
@@ -17,7 +22,7 @@
     text-align: center;
 
     h2 {
-      font-size: 2rem;
+      font-size: clamp(1.25rem, 5vw, 2rem);
       margin-bottom: 2%;
     }
 

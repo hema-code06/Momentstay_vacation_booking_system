@@ -17,18 +17,7 @@
   }
 
   @include md {
-    height: 80vh;
-  }
-
-  @include sm {
-    height: 55vh;
-    min-height: 320px;
-    max-height: none;
-  }
-
-  @include xs {
-    height: 50vh;
-    min-height: 280px;
+    height: auto;
     max-height: none;
   }
 }

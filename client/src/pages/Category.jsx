@@ -2,7 +2,6 @@ import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Loader from "../components/Loader";
 import ListingCard from "../components/ListingCard";
-import Footer from "../components/Footer";
 import useListings from "../hooks/useListings";
 
 const Category = () => {
@@ -25,7 +24,6 @@ const Category = () => {
           ))
         )}
       </div>
-      <Footer />
     </>
   );
 };

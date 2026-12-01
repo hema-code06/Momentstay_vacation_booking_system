@@ -7,7 +7,6 @@ import "react-date-range/dist/theme/default.css";
 import { facilities } from "../data";
 import Loader from "../components/Loader";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import PaymentModal from "../components/PaymentModal";
 import "../styles/UpdateBooking.scss";
 import { useToast } from "../context/ToastContext";
@@ -239,8 +238,6 @@ const UpdateBooking = () => {
           onPay={submitUpdate}
         />
       )}
-
-      <Footer />
     </>
   );
 };

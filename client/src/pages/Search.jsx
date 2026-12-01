@@ -3,7 +3,6 @@ import { Button } from "@mui/material";
 import Loader from "../components/Loader";
 import Navbar from "../components/Navbar";
 import ListingCard from "../components/ListingCard";
-import Footer from "../components/Footer";
 import useListings from "../hooks/useListings";
 import "../styles/Search.scss";
 
@@ -32,7 +31,6 @@ const Search = () => {
           </div>
         )}
       </div>
-      <Footer />
     </>
   );
 };

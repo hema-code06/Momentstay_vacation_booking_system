@@ -7,7 +7,6 @@ import "react-date-range/dist/theme/default.css";
 import { facilities } from "../data";
 import Loader from "./Loader";
 import Navbar from "./Navbar";
-import Footer from "./Footer";
 import PaymentModal from "./PaymentModal";
 import "../styles/ListingDetails.scss";
 import { useToast } from "../context/ToastContext";
@@ -121,7 +120,6 @@ const ListingDetails = () => {
       <>
         <Navbar />
         <p style={{ textAlign: "center", padding: "80px 20px" }}>Property not found.</p>
-        <Footer />
       </>
     );
   }
@@ -236,8 +234,6 @@ const ListingDetails = () => {
           onPay={handlePay}
         />
       )}
-
-      <Footer />
     </>
   );
 };

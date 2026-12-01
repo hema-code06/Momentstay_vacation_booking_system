@@ -1,6 +1,8 @@
 .listing-card {
   position: relative;
   cursor: pointer;
+  width: 324px;
+  max-width: 100%;
   padding: 12px;
   border-radius: 14px;
   margin-top: 5%;
@@ -20,7 +22,7 @@
   }
 
   .slider-container {
-    width: 300px;
+    width: 100%;
     overflow: hidden;
     border-radius: 12px;
     margin-bottom: 12px;
@@ -34,6 +36,10 @@
         flex: 0 0 100%;
         width: 100%;
         height: 270px;
+
+        @media (max-width: 480px) {
+          height: 240px;
+        }
         display: flex;
         align-items: center;
         overflow: hidden;
