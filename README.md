@@ -19,7 +19,7 @@
 - Track every booking in the reservation list with a status (upcoming, staying now or completed), add it to your calendar (.ics file), and write a review after a completed stay.
 - Review your full booking history, with payment details, on the trip journal page.
 - Save favorite stays to a wishlist.
-- Leave star rating and written review per property; submitting again updates your review.
+- Leave a star rating and written review per property; submitting again updates your review.
 - Read featured guest stories on the home page.
 
 ### 👤 Hosts
@@ -87,7 +87,8 @@ Hosts manage everything from the host dashboard (`/host`):
 | AWS IAM | Least-privilege access control |
 | MongoDB Atlas | Database (`dbName: MomentStay`) |
 | AWS S3 or Cloudinary | Photo storage |
-| Jenkins | Testing |
+| Jenkins | Smoke tests against the deployed application URL |
+| Postman | API endpoint testing against the deployed API |
 
 ## 🧭 Architecture
 
